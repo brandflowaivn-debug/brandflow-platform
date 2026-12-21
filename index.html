@@ -1664,6 +1664,16 @@ if (!window.supabase || !KEY || KEY.includes("PASTE_")) return;  const sb = wind
     updatePermissionUI?.();
   };
 })();
-
+(function initStep1DriveBridge() {
+  const STEP1_DRIVE_FOLDERS = {
+    lumi_beauty: "1grudubT_UrXYOYZChrr45O1J0XzvSgx9",
+    gia_phat: "1GNuCUT9VrnBSDHx2t4tgjvK55Ig_bLZ8",
+    "105media": "1BT0lxW8Ft8jkaptGG5rDZzGRmDLhEtW3",
+  };
+  window.BF_STEP1_DRIVE_FOLDERS = STEP1_DRIVE_FOLDERS;
+  window.BF_getStep1FolderId = function (cid) {
+    return STEP1_DRIVE_FOLDERS[cid] || "";
+  };
+})();
 </body>
 </html>
