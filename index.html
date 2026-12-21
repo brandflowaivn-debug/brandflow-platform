@@ -1669,10 +1669,19 @@ if (!window.supabase || !KEY || KEY.includes("PASTE_")) return;  const sb = wind
   <script>
 (function(){
   const u = "https://yqkbwszxmloldmaoxjhw.supabase.co";
-  const k = "ANON_KEY_CUA_BAN";
+  const k = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxa2J3c3p4bWxvbGRtYW94amh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mjg2NDYsImV4cCI6MjExMzQwNDY0Nn0.PkCB2x29leMtVYqX6VxY64bICqmdQ9jwgFXae6TWyAg";
   if (!window.supabase || !k || k.startsWith("ANON_KEY")) return;
   window.bfSupabase = window.supabase.createClient(u, k);
 })();
+</script>
+  <script>
+window.addEventListener("DOMContentLoaded", function () {
+  var u = "https://yqkbwszxmloldmaoxjhw.supabase.co";
+  var k = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxa2J3c3p4bWxvbGRtYW94amh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mjg2NDYsImV4cCI6MjExMzQwNDY0Nn0.PkCB2x29leMtVYqX6VxY64bICqmdQ9jwgFXae6TWyAg";
+  if (window.supabase && k && k !== "DAN_KEY") {
+    window.bfSupabase = window.supabase.createClient(u, k);
+  }
+});
 </script>
 </body>
 </html>
