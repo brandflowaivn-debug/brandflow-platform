@@ -1665,5 +1665,14 @@ if (!window.supabase || !KEY || KEY.includes("PASTE_")) return;  const sb = wind
   };
 })();
 </script>
+  brandflow-platform/edit/main/index.html
+  <script>
+(function(){
+  const u = "https://yqkbwszxmloldmaoxjhw.supabase.co";
+  const k = "ANON_KEY_CUA_BAN";
+  if (!window.supabase || !k || k.startsWith("ANON_KEY")) return;
+  window.bfSupabase = window.supabase.createClient(u, k);
+})();
+</script>
 </body>
 </html>
