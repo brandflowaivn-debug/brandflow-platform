@@ -1643,5 +1643,36 @@
 })();
 </script>
 
+  <script>
+(function initBrandFlowV39Bridge(){
+  const URL = "https://yqkbwszxmloldmaoxjhw.supabase.co";
+  const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxa2J3c3p4bWxvbGRtYW94amh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mjg2NDYsImV4cCI6MjExMzQwNDY0Nn0.PkCB2x29leMtVYqX6VxY64bICqmdQ9jwgFXae6TWyAg";
+  if (!window.supabase || !KEY || KEY.includes("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlxa2J3c3p4bWxvbGRtYW94amh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mjg2NDYsImV4cCI6MjExMzQwNDY0Nn0.PkCB2x29leMtVYqX6VxY64bICqmdQ9jwgFXae6TWyAg")) return;
+  const sb = window.supabase.createClient(URL, KEY);
+  window.bfSupabase = sb;
+
+  const origLogin = window.submitLogin;
+  window.submitLogin = async function(e){
+    const email = document.getElementById("login_username")?.value?.trim() || "";
+    const pass = document.getElementById("login_password")?.value?.trim() || "";
+    if (!email.includes("@")) return origLogin?.(e);
+    e.preventDefault();
+    const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+    const errEl = document.getElementById("login_error");
+    if (error) { if (errEl) errEl.textContent = error.message; return; }
+    const { data: mems } = await sb.from("memberships").select("role, client_id").eq("user_id", data.user.id);
+    const isAdmin = (mems || []).some(m => m.role === "admin");
+    currentUser = {
+      username: data.user.email,
+      role: isAdmin ? "admin" : (mems?.[0]?.role || "client"),
+      name: data.user.email,
+      clients: isAdmin ? ["*"] : (mems || []).map(m => m.client_id).filter(Boolean)
+    };
+    localStorage.setItem("bf_session_v3", JSON.stringify(currentUser));
+    closeLoginModal?.();
+    updatePermissionUI?.();
+  };
+})();
+</script>
 </body>
 </html>
